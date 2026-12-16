@@ -6,8 +6,11 @@ on:
 
 jobs:
   review:
-    # Skip on fork PRs since they can't mint the OIDC token used for Claude API auth
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Run Claude only for trusted repository PRs with federation configured.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      vars.ANTHROPIC_FEDERATION_RULE_ID != '' &&
+      vars.ANTHROPIC_ORGANIZATION_ID != ''
     # This job calls Claude, so it runs on GitHub's egress-firewall runner, which
     # filters the job's outbound network traffic (allow list: .github/egress-firewall.yaml).
     runs-on: ubuntu-24.04-firewall
