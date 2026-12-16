@@ -10,8 +10,7 @@ jobs:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       vars.ANTHROPIC_FEDERATION_RULE_ID != '' &&
-      vars.ANTHROPIC_ORGANIZATION_ID != '' &&
-      vars.ANTHROPIC_SERVICE_ACCOUNT_ID != ''
+      vars.ANTHROPIC_ORGANIZATION_ID != ''
     # This job calls Claude, so it runs on GitHub's egress-firewall runner, which
     # filters the job's outbound network traffic (allow list: .github/egress-firewall.yaml).
     runs-on: ubuntu-24.04-firewall

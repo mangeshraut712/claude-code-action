@@ -23,8 +23,7 @@ jobs:
     if: >-
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       vars.ANTHROPIC_FEDERATION_RULE_ID != '' &&
-      vars.ANTHROPIC_ORGANIZATION_ID != '' &&
-      vars.ANTHROPIC_SERVICE_ACCOUNT_ID != ''
+      vars.ANTHROPIC_ORGANIZATION_ID != ''
     runs-on: ubuntu-24.04-firewall
     steps:
       - name: Checkout repository
@@ -109,8 +108,7 @@ jobs:
     if: >-
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       vars.ANTHROPIC_FEDERATION_RULE_ID != '' &&
-      vars.ANTHROPIC_ORGANIZATION_ID != '' &&
-      vars.ANTHROPIC_SERVICE_ACCOUNT_ID != ''
+      vars.ANTHROPIC_ORGANIZATION_ID != ''
     runs-on: ubuntu-24.04-firewall
     steps:
       - name: Checkout repository
