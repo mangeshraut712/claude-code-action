@@ -317,18 +317,28 @@ test("a path can't go back through a directory", () => {
   }
 });
 
-test("a name that differs in case is another file where the file system says so", () => {
-  write("docs/guide.md", "base\n");
-  // The directory/file collision needs case-sensitive filenames.
-  if (existsSync("Docs/guide.md")) return;
-  write("Docs/guide.md/readme", "base\n");
-  startPr();
-  write("Docs/guide.md/readme", "pr\n");
-  commit("pr");
+const caseProbe = mkdtempSync(join(tmpdir(), "config-paths-case-"));
+let caseSensitiveTempDir: boolean;
+try {
+  writeFileSync(join(caseProbe, "lowercase"), "probe\n");
+  caseSensitiveTempDir = !existsSync(join(caseProbe, "LOWERCASE"));
+} finally {
+  rmSync(caseProbe, { recursive: true, force: true });
+}
 
-  expect(restore(named("docs/guide.md"))).toEqual([]);
-  expect(read("Docs/guide.md/readme")).toBe("pr\n");
-});
+test.skipIf(!caseSensitiveTempDir)(
+  "a name that differs in case is another file where the file system says so",
+  () => {
+    write("docs/guide.md", "base\n");
+    write("Docs/guide.md/readme", "base\n");
+    startPr();
+    write("Docs/guide.md/readme", "pr\n");
+    commit("pr");
+
+    expect(restore(named("docs/guide.md"))).toEqual([]);
+    expect(read("Docs/guide.md/readme")).toBe("pr\n");
+  },
+);
 
 test("names with glob characters are literal in the rules", () => {
   write("plugins/[ci]/x", "base\n");
