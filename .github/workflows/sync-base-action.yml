@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   sync-base-action:
+    if: github.repository == 'anthropics/claude-code-action'
     name: Sync base-action to claude-code-base-action repository
     runs-on: ubuntu-latest
     environment: production

@@ -319,10 +319,10 @@ test("a path can't go back through a directory", () => {
 
 test("a name that differs in case is another file where the file system says so", () => {
   write("docs/guide.md", "base\n");
+  // The directory/file collision needs case-sensitive filenames.
+  if (existsSync("Docs/guide.md")) return;
   write("Docs/guide.md/readme", "base\n");
-  const isCaseSensitive = read("docs/guide.md") === "base\n";
   startPr();
-  if (!isCaseSensitive) return;
   write("Docs/guide.md/readme", "pr\n");
   commit("pr");
 
