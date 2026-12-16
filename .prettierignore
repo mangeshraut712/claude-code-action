@@ -2,3 +2,5 @@
 test/fixtures/
 # Snapshot of PR-authored config kept for review; do not reformat
 .claude-pr/
+# Generated Next.js output from the bundled screenshot template
+**/.next/
